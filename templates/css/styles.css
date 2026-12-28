@@ -255,7 +255,48 @@ h1 { max-width: 12em; font-size: 68px; line-height: 1; letter-spacing: -.05em; f
 .card .btn { width: 100%; margin-top: 16px; }
 
 .points { display: grid; grid-template-columns: repeat(10, 1fr); align-content: end; gap: 8px; height: 128px; margin-bottom: 24px; }
-.points i { width: 100%; max-width: 20px; aspect-ratio: 1; border-radius: 50%; background: var(--accent); animation: pop .45s both; animation-delay: calc(var(--i) * 18ms); }
+.points i { width: 100%; max-width: 20px; aspect-ratio: 1; border-radius: 50%; background: var(--accent); animation: pop .45s both; animation-delay: calc(var(--i, 0) * 18ms); }
+
+/* Rang de chaque point, pour décaler son apparition */
+.points i:nth-child(2) { --i: 1; }
+.points i:nth-child(3) { --i: 2; }
+.points i:nth-child(4) { --i: 3; }
+.points i:nth-child(5) { --i: 4; }
+.points i:nth-child(6) { --i: 5; }
+.points i:nth-child(7) { --i: 6; }
+.points i:nth-child(8) { --i: 7; }
+.points i:nth-child(9) { --i: 8; }
+.points i:nth-child(10) { --i: 9; }
+.points i:nth-child(11) { --i: 10; }
+.points i:nth-child(12) { --i: 11; }
+.points i:nth-child(13) { --i: 12; }
+.points i:nth-child(14) { --i: 13; }
+.points i:nth-child(15) { --i: 14; }
+.points i:nth-child(16) { --i: 15; }
+.points i:nth-child(17) { --i: 16; }
+.points i:nth-child(18) { --i: 17; }
+.points i:nth-child(19) { --i: 18; }
+.points i:nth-child(20) { --i: 19; }
+.points i:nth-child(21) { --i: 20; }
+.points i:nth-child(22) { --i: 21; }
+.points i:nth-child(23) { --i: 22; }
+.points i:nth-child(24) { --i: 23; }
+.points i:nth-child(25) { --i: 24; }
+.points i:nth-child(26) { --i: 25; }
+.points i:nth-child(27) { --i: 26; }
+.points i:nth-child(28) { --i: 27; }
+.points i:nth-child(29) { --i: 28; }
+.points i:nth-child(30) { --i: 29; }
+.points i:nth-child(31) { --i: 30; }
+.points i:nth-child(32) { --i: 31; }
+.points i:nth-child(33) { --i: 32; }
+.points i:nth-child(34) { --i: 33; }
+.points i:nth-child(35) { --i: 34; }
+.points i:nth-child(36) { --i: 35; }
+.points i:nth-child(37) { --i: 36; }
+.points i:nth-child(38) { --i: 37; }
+.points i:nth-child(39) { --i: 38; }
+.points i:nth-child(40) { --i: 39; }
 
 @keyframes pop { from { transform: scale(0); } }
 
