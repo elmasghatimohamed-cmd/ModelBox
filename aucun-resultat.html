@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aucun résultat | ModelBox</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="index.html">ModelBox</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html" aria-current="page">Catalogue</a>
+        <a class="nav-link" href="comparateur.html">Comparateur <span class="count">2</span></a>
+      </nav>
+    </header>
+
+    <main class="catalogue">
+      <h1>Survole un modèle, les points répondent</h1>
+      <p class="intro">Contexte, prix en entrée ou en sortie&nbsp;: le tableau se recompose pour le modèle que tu regardes. Prix en dollars par million de tokens.</p>
+
+      <div class="board-sticky">
+        <section class="board" aria-hidden="true">
+          <p class="dots is-alone">0</p>
+        </section>
+      </div>
+
+      <div class="list-header">
+        <h2>0 modèle</h2>
+        <form class="filters" role="search">
+          <label class="field">Fournisseur
+            <select name="provider">
+              <option value="">Tous les fournisseurs</option>
+              <option>Anthropic</option>
+              <option>OpenAI</option>
+              <option>Google</option>
+              <option>Mistral AI</option>
+              <option>DeepSeek</option>
+            </select>
+          </label>
+          <label class="field">Rechercher
+            <input type="search" name="q" placeholder="Nom ou fournisseur" value="llama">
+          </label>
+        </form>
+      </div>
+
+      <div class="message">
+        <h2>Aucun modèle ne correspond</h2>
+        <p>Vérifie l’orthographe ou choisis un autre fournisseur.</p>
+        <a class="btn" href="index.html">Effacer les filtres</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
