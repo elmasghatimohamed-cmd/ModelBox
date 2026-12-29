@@ -1,1 +1,71 @@
-/* You can add global styles to this file, and also import other style files */
+/* ModelBox, styles communs à toute l'application.
+   Les styles propres à un composant sont dans le fichier CSS de ce composant. */
+
+/* 1. Polices et variables */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+
+/* Chiffres en points. L'axe « wght » règle la taille des points : 100 éteint, 900 allumé.
+   Caractères disponibles : 0 à 9, virgule, $, K, M, tiret. */
+@font-face {
+  font-family: "ModelBox Points";
+  src: url("/fonts/modelbox-points.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --ground: #fff;
+  --surface: #f1f1ee;
+  --ink: #1b1b1a;
+  --muted: #5c5c58;
+  --line: #d8d8d3;
+  --line-strong: #8b8b85;
+  --accent: #ff5a1f;
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.4 "Geist", sans-serif;
+}
+
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { min-width: 0; border: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+h1 { max-width: 12em; font-size: 68px; line-height: 1; letter-spacing: -.05em; font-weight: 600; }
+
+.page { max-width: 1360px; margin: 0 auto; padding: 20px 48px 72px; }
+
+.intro { max-width: 34em; margin-top: 18px; color: var(--muted); font-size: 19px; line-height: 1.45; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 3. Écrans plus petits */
+@media (max-width: 900px) {
+  .page { padding: 16px 16px 48px; }
+  h1 { font-size: 44px; }
+}
