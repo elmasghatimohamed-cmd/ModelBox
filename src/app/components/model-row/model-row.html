@@ -1,4 +1,4 @@
-<div class="model">
+<div class="model" [class.is-active]="active()">
   <h3>
     <a [routerLink]="['/models', model().id]">{{ model().name }}</a>
   </h3>
@@ -7,19 +7,7 @@
   <span class="model-number"><small>Contexte</small>{{ model().contextWindow | contextSize }}</span>
   <span class="model-number"><small>Entrée</small>{{ model().inputPrice | currency: 'USD' }}</span>
   <span class="model-number"><small>Sortie</small>{{ model().outputPrice | currency: 'USD' }}</span>
-  <span class="model-status">
-    @switch (model().status) {
-      @case ('available') {
-        Disponible
-      }
-      @case ('preview') {
-        Préversion
-      }
-      @case ('deprecated') {
-        Déprécié
-      }
-    }
-  </span>
+  <span class="model-status">{{ model().status | statusLabel }}</span>
   <button
     type="button"
     class="btn"

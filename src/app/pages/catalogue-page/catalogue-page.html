@@ -5,6 +5,10 @@
     regardes. Prix en dollars par million de tokens.
   </p>
 
+  <div class="board-sticky">
+    <app-dot-board [model]="activeModel()" />
+  </div>
+
   <div class="list-header">
     <h2>{{ models.length }} modèles</h2>
     <app-filters [providers]="providers" />
@@ -12,9 +16,10 @@
 
   <ul>
     @for (model of models; track model.id) {
-      <li>
+      <li (mouseenter)="activeModel.set(model)" (focusin)="activeModel.set(model)">
         <app-model-row
           [model]="model"
+          [active]="model.id === activeModel().id"
           [selected]="selectedIds().includes(model.id)"
           (compareToggle)="toggleCompare($event)"
         />

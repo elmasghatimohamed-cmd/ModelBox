@@ -1,0 +1,44 @@
+<section class="board" aria-label="Valeur du modèle affiché">
+  @for (shown of [model()]; track shown.id) {
+    @switch (metric()) {
+      @case ('context') {
+        <p class="dots">
+          <span>{{ shown.contextWindow | contextSize }}</span>
+        </p>
+      }
+      @case ('input') {
+        <p class="dots">
+          <span>{{ shown.inputPrice | currency: 'USD' : 'symbol-narrow' }}</span>
+        </p>
+      }
+      @case ('output') {
+        <p class="dots">
+          <span>{{ shown.outputPrice | currency: 'USD' : 'symbol-narrow' }}</span>
+        </p>
+      }
+    }
+  }
+
+  <div class="board-footer">
+    <div>
+      <h2>{{ model().name }}</h2>
+      <p class="board-info">
+        {{ model().provider }}, {{ model().status | statusLabel | lowercase }}
+      </p>
+    </div>
+    <fieldset class="metrics">
+      <legend class="visually-hidden">Valeur affichée</legend>
+      @for (choice of metrics; track choice.id) {
+        <label>
+          <input
+            type="radio"
+            name="metric"
+            [checked]="metric() === choice.id"
+            (change)="metric.set(choice.id)"
+          />
+          {{ choice.label }}
+        </label>
+      }
+    </fieldset>
+  </div>
+</section>

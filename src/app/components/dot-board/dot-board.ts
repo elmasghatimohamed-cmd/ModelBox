@@ -1,0 +1,22 @@
+import { CurrencyPipe, LowerCasePipe } from '@angular/common';
+import { Component, input, signal } from '@angular/core';
+import { Model } from '../../models/model';
+import { ContextSizePipe } from '../../pipes/context-size-pipe';
+import { StatusLabelPipe } from '../../pipes/status-label-pipe';
+
+@Component({
+  selector: 'app-dot-board',
+  imports: [ContextSizePipe, CurrencyPipe, LowerCasePipe, StatusLabelPipe],
+  templateUrl: './dot-board.html',
+  styleUrl: './dot-board.css',
+})
+export class DotBoard {
+  readonly model = input.required<Model>();
+  protected readonly metric = signal('output');
+
+  protected readonly metrics = [
+    { id: 'context', label: 'Contexte' },
+    { id: 'input', label: 'Entrée' },
+    { id: 'output', label: 'Sortie' },
+  ];
+}

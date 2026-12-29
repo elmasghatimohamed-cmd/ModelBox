@@ -9,7 +9,7 @@
   border-radius: 16px;
 }
 
-.model:hover, .model:has(:focus-visible) { background: var(--surface); }
+.model:hover, .model:has(:focus-visible), .model.is-active { background: var(--surface); }
 
 .model h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .model h3 a { display: inline-block; padding: 8px 0; text-decoration: none; }
