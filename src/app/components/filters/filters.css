@@ -1,0 +1,19 @@
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.field { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+
+.field input, .field select {
+  width: 100%;
+  min-width: 220px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--ground);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Écrans plus petits */
+@media (max-width: 900px) {
+  :host, .filters, .field { width: 100%; }
+}
