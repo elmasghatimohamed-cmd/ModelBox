@@ -2,19 +2,13 @@
   @for (shown of [model()]; track shown.id) {
     @switch (metric()) {
       @case ('context') {
-        <p class="dots">
-          <span>{{ shown.contextWindow | contextSize }}</span>
-        </p>
+        <app-dot-number>{{ shown.contextWindow | contextSize }}</app-dot-number>
       }
       @case ('input') {
-        <p class="dots">
-          <span>{{ shown.inputPrice | currency: 'USD' : 'symbol-narrow' }}</span>
-        </p>
+        <app-dot-number>{{ shown.inputPrice | currency: 'USD' : 'symbol-narrow' }}</app-dot-number>
       }
       @case ('output') {
-        <p class="dots">
-          <span>{{ shown.outputPrice | currency: 'USD' : 'symbol-narrow' }}</span>
-        </p>
+        <app-dot-number>{{ shown.outputPrice | currency: 'USD' : 'symbol-narrow' }}</app-dot-number>
       }
     }
   }

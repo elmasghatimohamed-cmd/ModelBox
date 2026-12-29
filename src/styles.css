@@ -88,8 +88,12 @@ h1 { max-width: 12em; font-size: 68px; line-height: 1; letter-spacing: -.05em; f
 .btn:hover:not(:disabled) { border-color: var(--ink); background: var(--ink); color: #fff; }
 .btn:disabled { border-color: var(--line); color: #6e6e69; }
 
-/* 4. Écrans plus petits */
+/* 4. Fond gris des nombres en points */
+.board { padding: 24px 28px 22px; border-radius: 28px; background: var(--surface); container-type: inline-size; }
+
+/* 5. Écrans plus petits */
 @media (max-width: 900px) {
   .page { padding: 16px 16px 48px; }
   h1 { font-size: 44px; }
+  .board { padding: 16px; border-radius: 20px; }
 }

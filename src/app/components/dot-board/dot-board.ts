@@ -3,10 +3,11 @@ import { Component, input, signal } from '@angular/core';
 import { Model } from '../../models/model';
 import { ContextSizePipe } from '../../pipes/context-size-pipe';
 import { StatusLabelPipe } from '../../pipes/status-label-pipe';
+import { DotNumber } from '../dot-number/dot-number';
 
 @Component({
   selector: 'app-dot-board',
-  imports: [ContextSizePipe, CurrencyPipe, LowerCasePipe, StatusLabelPipe],
+  imports: [ContextSizePipe, CurrencyPipe, DotNumber, LowerCasePipe, StatusLabelPipe],
   templateUrl: './dot-board.html',
   styleUrl: './dot-board.css',
 })

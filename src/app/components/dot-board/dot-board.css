@@ -1,31 +1,5 @@
 :host { display: block; }
 
-/* --cell est le pas de la grille. Un caractère fait 36 cellules de haut,
-   la police est dessinée sur 25 cellules par cadratin.
-   La page peut réduire le tableau avec --cell-max. */
-.board { padding: 24px 28px 22px; border-radius: 28px; background: var(--surface); container-type: inline-size; }
-
-.dots {
-  --cell: round(down, min(100cqw / 134, var(--cell-max, 9px)), .25px);
-  height: calc(var(--cell) * 36);
-  overflow: hidden;
-  background: radial-gradient(circle, #b9b9b2 13%, transparent 17%) 0 0 / var(--cell) var(--cell);
-  color: var(--accent);
-  font: 900 calc(var(--cell) * 25) / calc(var(--cell) * 36) "ModelBox Points";
-  text-rendering: geometricPrecision;
-  white-space: nowrap;
-  animation: light-up .5s cubic-bezier(.2, .8, .2, 1);
-}
-
-/* Centre le nombre en restant calé sur la grille de points */
-.dots span {
-  display: inline-block;
-  margin-left: round(50cqw, var(--cell));
-  transform: translate(round(down, -50%, var(--cell)), calc(var(--cell) * 3));
-}
-
-@keyframes light-up { from { font-weight: 100; } }
-
 .board-footer { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-top: 16px; }
 .board h2 { font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
 .board-info { margin-top: 2px; color: var(--muted); }
@@ -39,7 +13,6 @@
 
 /* Écrans plus petits */
 @media (max-width: 900px) {
-  .board { padding: 16px; border-radius: 20px; }
   .board-footer { display: block; }
   .metrics { margin-top: 16px; }
   .metrics label { flex: 1; }
@@ -47,8 +20,4 @@
 
 @media (max-width: 380px) {
   .metrics label { padding: 0 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dots { animation: none; }
 }

@@ -1,0 +1,29 @@
+:host { display: block; }
+
+/* --cell est le pas de la grille. Un caractère fait 36 cellules de haut,
+   la police est dessinée sur 25 cellules par cadratin.
+   La page peut réduire le nombre avec --cell-max. */
+.dots {
+  --cell: round(down, min(100cqw / 134, var(--cell-max, 9px)), .25px);
+  height: calc(var(--cell) * 36);
+  overflow: hidden;
+  background: radial-gradient(circle, #b9b9b2 13%, transparent 17%) 0 0 / var(--cell) var(--cell);
+  color: var(--accent);
+  font: 900 calc(var(--cell) * 25) / calc(var(--cell) * 36) "ModelBox Points";
+  text-rendering: geometricPrecision;
+  white-space: nowrap;
+  animation: light-up .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Centre le nombre en restant calé sur la grille de points */
+.dots span {
+  display: inline-block;
+  margin-left: round(50cqw, var(--cell));
+  transform: translate(round(down, -50%, var(--cell)), calc(var(--cell) * 3));
+}
+
+@keyframes light-up { from { font-weight: 100; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dots { animation: none; }
+}
