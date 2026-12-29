@@ -1,0 +1,4 @@
+.specs { font-size: 17px; }
+.specs div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; }
+.specs dt { color: var(--muted); }
+.specs dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }

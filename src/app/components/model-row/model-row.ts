@@ -2,12 +2,13 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Model } from '../../models/model';
+import { CompareButton } from '../compare-button/compare-button';
 import { ContextSizePipe } from '../../pipes/context-size-pipe';
 import { StatusLabelPipe } from '../../pipes/status-label-pipe';
 
 @Component({
   selector: 'app-model-row',
-  imports: [ContextSizePipe, CurrencyPipe, RouterLink, StatusLabelPipe],
+  imports: [CompareButton, ContextSizePipe, CurrencyPipe, RouterLink, StatusLabelPipe],
   templateUrl: './model-row.html',
   styleUrl: './model-row.css',
 })

@@ -1,0 +1,27 @@
+<main>
+  <a class="back" routerLink="/">Retour au catalogue</a>
+
+  @if (model(); as model) {
+    <div class="detail-title">
+      <div>
+        <p class="detail-provider">{{ model.provider }}</p>
+        <h1>{{ model.name }}</h1>
+      </div>
+      <app-compare-button
+        [modelName]="model.name"
+        [selected]="selected()"
+        (compareToggle)="toggleCompare()"
+      />
+    </div>
+
+    <app-dot-board [model]="model" note="Prix en dollars par million de tokens" />
+
+    <div class="detail-body">
+      <section>
+        <h2>Description</h2>
+        <p class="intro">{{ model.description }}</p>
+      </section>
+      <app-specs-list [model]="model" />
+    </div>
+  }
+</main>

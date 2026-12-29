@@ -12,6 +12,7 @@ import { StatusLabelPipe } from '../../pipes/status-label-pipe';
 })
 export class DotBoard {
   readonly model = input.required<Model>();
+  readonly note = input('');
   protected readonly metric = signal('output');
 
   protected readonly metrics = [

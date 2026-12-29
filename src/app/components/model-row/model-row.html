@@ -8,13 +8,9 @@
   <span class="model-number"><small>Entrée</small>{{ model().inputPrice | currency: 'USD' }}</span>
   <span class="model-number"><small>Sortie</small>{{ model().outputPrice | currency: 'USD' }}</span>
   <span class="model-status">{{ model().status | statusLabel }}</span>
-  <button
-    type="button"
-    class="btn"
-    [class.is-selected]="selected()"
-    [attr.aria-label]="(selected() ? 'Retirer ' : 'Comparer ') + model().name"
-    (click)="compareToggle.emit(model().id)"
-  >
-    {{ selected() ? 'Retirer' : 'Comparer' }}
-  </button>
+  <app-compare-button
+    [modelName]="model().name"
+    [selected]="selected()"
+    (compareToggle)="compareToggle.emit(model().id)"
+  />
 </div>

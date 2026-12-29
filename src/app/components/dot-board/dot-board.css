@@ -29,6 +29,7 @@
 .board-footer { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-top: 16px; }
 .board h2 { font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
 .board-info { margin-top: 2px; color: var(--muted); }
+.board-note { align-self: center; color: var(--muted); }
 
 .metrics { display: flex; padding: 4px; border-radius: 14px; background: var(--ground); }
 .metrics label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 500; cursor: pointer; }
