@@ -1,0 +1,32 @@
+<div class="model">
+  <h3>
+    <a [routerLink]="['/models', model().id]">{{ model().name }}</a>
+  </h3>
+  <span>{{ model().provider }}</span>
+  <span>{{ model().type }}</span>
+  <span class="model-number"><small>Contexte</small>{{ model().contextWindow | contextSize }}</span>
+  <span class="model-number"><small>Entrée</small>{{ model().inputPrice | currency: 'USD' }}</span>
+  <span class="model-number"><small>Sortie</small>{{ model().outputPrice | currency: 'USD' }}</span>
+  <span class="model-status">
+    @switch (model().status) {
+      @case ('available') {
+        Disponible
+      }
+      @case ('preview') {
+        Préversion
+      }
+      @case ('deprecated') {
+        Déprécié
+      }
+    }
+  </span>
+  <button
+    type="button"
+    class="btn"
+    [class.is-selected]="selected()"
+    [attr.aria-label]="(selected() ? 'Retirer ' : 'Comparer ') + model().name"
+    (click)="compareToggle.emit(model().id)"
+  >
+    {{ selected() ? 'Retirer' : 'Comparer' }}
+  </button>
+</div>
