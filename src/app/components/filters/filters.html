@@ -1,0 +1,15 @@
+<div class="filters" role="search">
+  <label class="field">
+    Fournisseur
+    <select name="provider">
+      <option value="">Tous les fournisseurs</option>
+      @for (provider of providers(); track provider.id) {
+        <option [value]="provider.name">{{ provider.name }}</option>
+      }
+    </select>
+  </label>
+  <label class="field">
+    Rechercher
+    <input type="search" name="q" placeholder="Nom ou fournisseur" />
+  </label>
+</div>

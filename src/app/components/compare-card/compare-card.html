@@ -1,0 +1,17 @@
+<article class="card">
+  <div class="points" aria-hidden="true">
+    @for (point of points(); track point) {
+      <i></i>
+    }
+  </div>
+  <h2>{{ model().name }}</h2>
+  <app-specs-list [model]="model()" />
+  <button
+    type="button"
+    class="btn"
+    [attr.aria-label]="'Retirer ' + model().name"
+    (click)="remove.emit()"
+  >
+    Retirer
+  </button>
+</article>

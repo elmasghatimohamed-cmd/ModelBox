@@ -1,0 +1,17 @@
+<header class="header">
+  <a class="brand" routerLink="/">ModelBox</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a
+      class="nav-link"
+      routerLink="/"
+      routerLinkActive
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      Catalogue
+    </a>
+    <a class="nav-link" routerLink="/compare" routerLinkActive ariaCurrentWhenActive="page">
+      Comparateur <span class="count">{{ count() }}</span>
+    </a>
+  </nav>
+</header>

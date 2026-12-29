@@ -1,0 +1,20 @@
+<main>
+  @if (models().length > 0) {
+    <h1>Comparateur</h1>
+    <p class="intro">Un point vaut 1&nbsp;$ en sortie, par million de tokens, arrondi au dollar.</p>
+
+    <div class="compare">
+      @for (model of models(); track model.id) {
+        <app-compare-card [model]="model" (remove)="removeModel(model.id)" />
+      }
+    </div>
+  } @else {
+    <app-message
+      number="0"
+      title="Aucun modèle à comparer"
+      text="Ajoute jusqu'à trois modèles depuis le catalogue."
+    >
+      <a class="btn" routerLink="/">Ouvrir le catalogue</a>
+    </app-message>
+  }
+</main>

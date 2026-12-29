@@ -1,0 +1,12 @@
+:host { display: block; }
+.board { margin-top: 32px; }
+
+.message { display: grid; justify-items: start; gap: 10px; padding: 28px 0; }
+.message h1 { font-size: 56px; }
+.message h2 { font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+.message p { max-width: 34em; margin-bottom: 8px; color: var(--muted); font-size: 18px; }
+
+/* Écrans plus petits */
+@media (max-width: 900px) {
+  .message h1 { font-size: 44px; }
+}

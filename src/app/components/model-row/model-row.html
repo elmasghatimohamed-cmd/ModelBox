@@ -1,0 +1,16 @@
+<div class="model" [class.is-active]="active()">
+  <h3>
+    <a [routerLink]="['/models', model().id]">{{ model().name }}</a>
+  </h3>
+  <span>{{ model().provider }}</span>
+  <span>{{ model().type }}</span>
+  <span class="model-number"><small>Contexte</small>{{ model().contextWindow | contextSize }}</span>
+  <span class="model-number"><small>Entrée</small>{{ model().inputPrice | currency: 'USD' }}</span>
+  <span class="model-number"><small>Sortie</small>{{ model().outputPrice | currency: 'USD' }}</span>
+  <span class="model-status">{{ model().status | statusLabel }}</span>
+  <app-compare-button
+    [modelName]="model().name"
+    [selected]="selected()"
+    (compareToggle)="compareToggle.emit(model().id)"
+  />
+</div>

@@ -3,13 +3,17 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": "6fb1ebac-d599-4e70-a923-67c52a3a8295"
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
     "modelbox": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": { "skipTests": true },
+        "@schematics/angular:pipe": { "skipTests": true },
+        "@schematics/angular:service": { "skipTests": true }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",

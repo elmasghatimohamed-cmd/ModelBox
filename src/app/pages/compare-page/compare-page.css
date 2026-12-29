@@ -1,0 +1,7 @@
+.compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+
+/* Écrans plus petits : les modèles restent côte à côte, on fait défiler les colonnes */
+@media (max-width: 900px) {
+  .compare { grid-template-columns: repeat(3, 280px); margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; }
+  app-compare-card { scroll-snap-align: start; }
+}

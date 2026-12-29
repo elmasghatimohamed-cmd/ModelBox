@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="btn"
+  [class.is-selected]="selected()"
+  [attr.aria-label]="(selected() ? 'Retirer ' : 'Comparer ') + modelName()"
+  (click)="compareToggle.emit()"
+>
+  {{ selected() ? 'Retirer' : 'Comparer' }}
+</button>

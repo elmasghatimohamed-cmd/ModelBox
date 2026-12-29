@@ -1,0 +1,14 @@
+.back { display: inline-flex; align-items: center; min-height: 44px; margin: -20px 0 20px; font-weight: 500; text-underline-offset: 4px; }
+.detail-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.detail-provider { margin-bottom: 10px; font-size: 20px; font-weight: 500; }
+.detail-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; gap: 32px 64px; margin-top: 40px; }
+.detail-body h2 { margin-bottom: 12px; font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+.detail-body .intro { margin-top: 0; font-size: 21px; }
+
+app-dot-board { margin-top: 32px; }
+
+/* Écrans plus petits */
+@media (max-width: 900px) {
+  .back { margin-top: -12px; }
+  .detail-body { grid-template-columns: minmax(0, 1fr); }
+}

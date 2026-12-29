@@ -1,0 +1,36 @@
+<dl class="specs">
+  <div>
+    <dt>Fournisseur</dt>
+    <dd>{{ model().provider }}</dd>
+  </div>
+  <div>
+    <dt>Type</dt>
+    <dd>{{ model().type }}</dd>
+  </div>
+  <div>
+    <dt>Contexte</dt>
+    <dd>{{ model().contextWindow | contextSize }} tokens</dd>
+  </div>
+  <div>
+    <dt>Prix en entrée</dt>
+    <dd>{{ model().inputPrice | currency: 'USD' }}</dd>
+  </div>
+  <div>
+    <dt>Prix en sortie</dt>
+    <dd>{{ model().outputPrice | currency: 'USD' }}</dd>
+  </div>
+  <div>
+    <dt>Statut</dt>
+    <dd>{{ model().status | statusLabel }}</dd>
+  </div>
+  <div>
+    <dt>Date de sortie</dt>
+    <dd>
+      <time [attr.datetime]="model().releasedAt">{{ model().releasedAt | date: 'longDate' }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>Poids du modèle</dt>
+    <dd>{{ model().openWeights ? 'Publics' : 'Fermés' }}</dd>
+  </div>
+</dl>
