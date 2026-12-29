@@ -2,12 +2,13 @@ import { Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CompareButton } from '../../components/compare-button/compare-button';
 import { DotBoard } from '../../components/dot-board/dot-board';
+import { Message } from '../../components/message/message';
 import { SpecsList } from '../../components/specs-list/specs-list';
 import { MODELS } from '../../data/models';
 
 @Component({
   selector: 'app-model-detail-page',
-  imports: [CompareButton, DotBoard, RouterLink, SpecsList],
+  imports: [CompareButton, DotBoard, Message, RouterLink, SpecsList],
   templateUrl: './model-detail-page.html',
   styleUrl: './model-detail-page.css',
 })

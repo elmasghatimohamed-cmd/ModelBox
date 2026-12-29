@@ -8,7 +8,7 @@ import { DotNumber } from '../dot-number/dot-number';
   styleUrl: './message.css',
 })
 export class Message {
-  readonly number = input.required<string>();
+  readonly number = input('');
   readonly title = input.required<string>();
   readonly text = input.required<string>();
 }

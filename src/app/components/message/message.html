@@ -1,8 +1,14 @@
-<div class="board" aria-hidden="true">
-  <app-dot-number>{{ number() }}</app-dot-number>
-</div>
+@if (number()) {
+  <div class="board" aria-hidden="true">
+    <app-dot-number>{{ number() }}</app-dot-number>
+  </div>
+}
 <div class="message">
-  <h1>{{ title() }}</h1>
+  @if (number()) {
+    <h1>{{ title() }}</h1>
+  } @else {
+    <h2>{{ title() }}</h2>
+  }
   <p>{{ text() }}</p>
   <ng-content />
 </div>

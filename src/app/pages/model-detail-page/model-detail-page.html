@@ -1,7 +1,7 @@
 <main>
-  <a class="back" routerLink="/">Retour au catalogue</a>
-
   @if (model(); as model) {
+    <a class="back" routerLink="/">Retour au catalogue</a>
+
     <div class="detail-title">
       <div>
         <p class="detail-provider">{{ model.provider }}</p>
@@ -23,5 +23,13 @@
       </section>
       <app-specs-list [model]="model" />
     </div>
+  } @else {
+    <app-message
+      number="404"
+      title="Ce modèle n'existe pas"
+      text="L'adresse est fausse ou le modèle a été retiré du catalogue."
+    >
+      <a class="btn" routerLink="/">Retour au catalogue</a>
+    </app-message>
   }
 </main>
