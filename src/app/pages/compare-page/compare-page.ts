@@ -1,20 +1,47 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CompareCard } from '../../components/compare-card/compare-card';
+import { LoadError } from '../../components/load-error/load-error';
 import { Message } from '../../components/message/message';
-import { MODELS } from '../../data/models';
+import { Model } from '../../models/model';
+import { ModelService } from '../../services/model-service';
 
 @Component({
   selector: 'app-compare-page',
-  imports: [CompareCard, Message, RouterLink],
+  imports: [CompareCard, LoadError, Message, RouterLink],
   templateUrl: './compare-page.html',
   styleUrl: './compare-page.css',
 })
-export class ComparePage {
+export class ComparePage implements OnInit {
+  private readonly modelService = inject(ModelService);
+
+  protected readonly models = signal<Model[]>([]);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal(false);
   protected readonly selectedIds = signal(['1', '4', '8']);
-  protected readonly models = computed(() =>
-    MODELS.filter((model) => this.selectedIds().includes(model.id)),
+  protected readonly comparedModels = computed(() =>
+    this.models().filter((model) => this.selectedIds().includes(model.id)),
   );
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  protected load(): void {
+    this.loading.set(true);
+    this.loadError.set(false);
+
+    this.modelService.getModels().subscribe({
+      next: (models) => {
+        this.models.set(models);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loadError.set(true);
+        this.loading.set(false);
+      },
+    });
+  }
 
   protected removeModel(id: string): void {
     this.selectedIds.update((ids) => ids.filter((selectedId) => selectedId !== id));

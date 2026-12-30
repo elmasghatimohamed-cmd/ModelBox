@@ -23,7 +23,9 @@
       </section>
       <app-specs-list [model]="model" />
     </div>
-  } @else {
+  } @else if (loadError()) {
+    <app-load-error (retry)="load()" />
+  } @else if (notFound()) {
     <app-message
       number="404"
       title="Ce modèle n'existe pas"
@@ -31,5 +33,7 @@
     >
       <a class="btn" routerLink="/">Retour au catalogue</a>
     </app-message>
+  } @else {
+    <p class="intro" role="status">Chargement du modèle…</p>
   }
 </main>

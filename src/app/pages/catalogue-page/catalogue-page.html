@@ -1,12 +1,6 @@
 <main>
   @if (loadError()) {
-    <app-message
-      number="–&nbsp;–&nbsp;–"
-      title="Les modèles ne se chargent pas"
-      text="Le serveur ne répond pas. Vérifie ta connexion, puis réessaie dans un instant."
-    >
-      <button type="button" class="btn">Réessayer</button>
-    </app-message>
+    <app-load-error (retry)="load()" />
   } @else {
     <h1>Survole un modèle, les points répondent</h1>
     <p class="intro">
@@ -14,41 +8,45 @@
       regardes. Prix en dollars par million de tokens.
     </p>
 
-    <div class="board-sticky">
-      @if (models().length > 0) {
-        <app-dot-board [model]="activeModel()" />
-      } @else {
-        <div class="board" aria-hidden="true">
-          <app-dot-number>0</app-dot-number>
-        </div>
-      }
-    </div>
-
-    <div class="list-header">
-      <h2>{{ models().length }} {{ models().length > 1 ? 'modèles' : 'modèle' }}</h2>
-      <app-filters [providers]="providers" />
-    </div>
-
-    @if (models().length > 0) {
-      <ul>
-        @for (model of models(); track model.id) {
-          <li (mouseenter)="activeModel.set(model)" (focusin)="activeModel.set(model)">
-            <app-model-row
-              [model]="model"
-              [active]="model.id === activeModel().id"
-              [selected]="selectedIds().includes(model.id)"
-              (compareToggle)="toggleCompare($event)"
-            />
-          </li>
-        }
-      </ul>
+    @if (loading()) {
+      <p class="intro" role="status">Chargement des modèles…</p>
     } @else {
-      <app-message
-        title="Aucun modèle ne correspond"
-        text="Vérifie l'orthographe ou choisis un autre fournisseur."
-      >
-        <button type="button" class="btn">Effacer les filtres</button>
-      </app-message>
+      <div class="board-sticky">
+        @if (activeModel(); as model) {
+          <app-dot-board [model]="model" />
+        } @else {
+          <div class="board" aria-hidden="true">
+            <app-dot-number>0</app-dot-number>
+          </div>
+        }
+      </div>
+
+      <div class="list-header">
+        <h2>{{ models().length }} {{ models().length > 1 ? 'modèles' : 'modèle' }}</h2>
+        <app-filters [providers]="providers()" />
+      </div>
+
+      @if (models().length > 0) {
+        <ul>
+          @for (model of models(); track model.id) {
+            <li (mouseenter)="activeId.set(model.id)" (focusin)="activeId.set(model.id)">
+              <app-model-row
+                [model]="model"
+                [active]="model.id === activeModel()?.id"
+                [selected]="selectedIds().includes(model.id)"
+                (compareToggle)="toggleCompare($event)"
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <app-message
+          title="Aucun modèle ne correspond"
+          text="Vérifie l'orthographe ou choisis un autre fournisseur."
+        >
+          <button type="button" class="btn">Effacer les filtres</button>
+        </app-message>
+      }
     }
   }
 </main>

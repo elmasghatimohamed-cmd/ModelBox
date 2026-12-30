@@ -1,10 +1,14 @@
 <main>
-  @if (models().length > 0) {
+  @if (loadError()) {
+    <app-load-error (retry)="load()" />
+  } @else if (loading()) {
+    <p class="intro" role="status">Chargement des modèles…</p>
+  } @else if (comparedModels().length > 0) {
     <h1>Comparateur</h1>
     <p class="intro">Un point vaut 1&nbsp;$ en sortie, par million de tokens, arrondi au dollar.</p>
 
     <div class="compare">
-      @for (model of models(); track model.id) {
+      @for (model of comparedModels(); track model.id) {
         <app-compare-card [model]="model" (remove)="removeModel(model.id)" />
       }
     </div>

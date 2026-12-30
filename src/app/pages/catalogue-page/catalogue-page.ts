@@ -1,24 +1,57 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { DotBoard } from '../../components/dot-board/dot-board';
 import { DotNumber } from '../../components/dot-number/dot-number';
 import { Filters } from '../../components/filters/filters';
+import { LoadError } from '../../components/load-error/load-error';
 import { Message } from '../../components/message/message';
 import { ModelRow } from '../../components/model-row/model-row';
-import { MODELS } from '../../data/models';
-import { PROVIDERS } from '../../data/providers';
+import { Model } from '../../models/model';
+import { Provider } from '../../models/provider';
+import { ModelService } from '../../services/model-service';
 
 @Component({
   selector: 'app-catalogue-page',
-  imports: [DotBoard, DotNumber, Filters, Message, ModelRow],
+  imports: [DotBoard, DotNumber, Filters, LoadError, Message, ModelRow],
   templateUrl: './catalogue-page.html',
   styleUrl: './catalogue-page.css',
 })
-export class CataloguePage {
-  protected readonly models = signal(MODELS);
+export class CataloguePage implements OnInit {
+  private readonly modelService = inject(ModelService);
+
+  protected readonly models = signal<Model[]>([]);
+  protected readonly providers = signal<Provider[]>([]);
+  protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
-  protected readonly providers = PROVIDERS;
-  protected readonly activeModel = signal(MODELS[0]);
   protected readonly selectedIds = signal(['1', '8']);
+  protected readonly activeId = signal('');
+  protected readonly activeModel = computed(
+    () => this.models().find((model) => model.id === this.activeId()) ?? this.models().at(0),
+  );
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  protected load(): void {
+    this.loading.set(true);
+    this.loadError.set(false);
+
+    forkJoin({
+      models: this.modelService.getModels(),
+      providers: this.modelService.getProviders(),
+    }).subscribe({
+      next: ({ models, providers }) => {
+        this.models.set(models);
+        this.providers.set(providers);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loadError.set(true);
+        this.loading.set(false);
+      },
+    });
+  }
 
   protected toggleCompare(id: string): void {
     this.selectedIds.update((ids) =>
