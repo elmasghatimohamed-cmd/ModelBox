@@ -29,6 +29,8 @@
           [providers]="providers()"
           [provider]="provider()"
           (providerChange)="provider.set($event)"
+          [search]="search()"
+          (searchChange)="search.set($event)"
         />
       </div>
 
