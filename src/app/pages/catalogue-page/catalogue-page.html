@@ -22,13 +22,19 @@
       </div>
 
       <div class="list-header">
-        <h2>{{ models().length }} {{ models().length > 1 ? 'modèles' : 'modèle' }}</h2>
-        <app-filters [providers]="providers()" />
+        <h2>
+          {{ filteredModels().length }} {{ filteredModels().length > 1 ? 'modèles' : 'modèle' }}
+        </h2>
+        <app-filters
+          [providers]="providers()"
+          [provider]="provider()"
+          (providerChange)="provider.set($event)"
+        />
       </div>
 
-      @if (models().length > 0) {
+      @if (filteredModels().length > 0) {
         <ul>
-          @for (model of models(); track model.id) {
+          @for (model of filteredModels(); track model.id) {
             <li (mouseenter)="activeId.set(model.id)" (focusin)="activeId.set(model.id)">
               <app-model-row
                 [model]="model"
@@ -44,7 +50,7 @@
           title="Aucun modèle ne correspond"
           text="Vérifie l'orthographe ou choisis un autre fournisseur."
         >
-          <button type="button" class="btn">Effacer les filtres</button>
+          <button type="button" class="btn" (click)="clearFilters()">Effacer les filtres</button>
         </app-message>
       }
     }

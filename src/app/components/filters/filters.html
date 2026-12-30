@@ -1,10 +1,15 @@
 <div class="filters" role="search">
   <label class="field">
     Fournisseur
-    <select name="provider">
+    <select
+      #select
+      name="provider"
+      [value]="provider()"
+      (change)="providerChange.emit(select.value)"
+    >
       <option value="">Tous les fournisseurs</option>
-      @for (provider of providers(); track provider.id) {
-        <option [value]="provider.name">{{ provider.name }}</option>
+      @for (item of providers(); track item.id) {
+        <option [value]="item.name">{{ item.name }}</option>
       }
     </select>
   </label>

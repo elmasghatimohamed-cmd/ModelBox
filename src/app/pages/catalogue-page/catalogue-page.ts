@@ -21,12 +21,18 @@ export class CataloguePage implements OnInit {
 
   protected readonly models = signal<Model[]>([]);
   protected readonly providers = signal<Provider[]>([]);
+  protected readonly provider = signal('');
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
   protected readonly selectedIds = signal(['1', '8']);
   protected readonly activeId = signal('');
+  protected readonly filteredModels = computed(() =>
+    this.models().filter((model) => this.provider() === '' || model.provider === this.provider()),
+  );
   protected readonly activeModel = computed(
-    () => this.models().find((model) => model.id === this.activeId()) ?? this.models().at(0),
+    () =>
+      this.filteredModels().find((model) => model.id === this.activeId()) ??
+      this.filteredModels().at(0),
   );
 
   ngOnInit(): void {
@@ -51,6 +57,10 @@ export class CataloguePage implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  protected clearFilters(): void {
+    this.provider.set('');
   }
 
   protected toggleCompare(id: string): void {

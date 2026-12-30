@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Provider } from '../../models/provider';
 
 @Component({
@@ -8,4 +8,6 @@ import { Provider } from '../../models/provider';
 })
 export class Filters {
   readonly providers = input.required<Provider[]>();
+  readonly provider = input('');
+  readonly providerChange = output<string>();
 }
