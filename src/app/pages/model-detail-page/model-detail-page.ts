@@ -1,21 +1,47 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CompareButton } from '../../components/compare-button/compare-button';
 import { DotBoard } from '../../components/dot-board/dot-board';
+import { LoadError } from '../../components/load-error/load-error';
 import { Message } from '../../components/message/message';
 import { SpecsList } from '../../components/specs-list/specs-list';
-import { MODELS } from '../../data/models';
+import { Model } from '../../models/model';
+import { ModelService } from '../../services/model-service';
 
 @Component({
   selector: 'app-model-detail-page',
-  imports: [CompareButton, DotBoard, Message, RouterLink, SpecsList],
+  imports: [CompareButton, DotBoard, LoadError, Message, RouterLink, SpecsList],
   templateUrl: './model-detail-page.html',
   styleUrl: './model-detail-page.css',
 })
-export class ModelDetailPage {
+export class ModelDetailPage implements OnInit {
+  private readonly modelService = inject(ModelService);
+
   readonly id = input.required<string>();
-  protected readonly model = computed(() => MODELS.find((model) => model.id === this.id()));
+  protected readonly model = signal<Model | null>(null);
+  protected readonly notFound = signal(false);
+  protected readonly loadError = signal(false);
   protected readonly selected = signal(false);
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  protected load(): void {
+    this.loadError.set(false);
+
+    this.modelService.getModel(this.id()).subscribe({
+      next: (model) => this.model.set(model),
+      error: (error: HttpErrorResponse) => {
+        if (error.status === 404) {
+          this.notFound.set(true);
+        } else {
+          this.loadError.set(true);
+        }
+      },
+    });
+  }
 
   protected toggleCompare(): void {
     this.selected.update((selected) => !selected);
