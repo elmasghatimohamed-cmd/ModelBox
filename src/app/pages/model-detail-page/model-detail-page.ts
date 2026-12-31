@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CompareButton } from '../../components/compare-button/compare-button';
 import { DotBoard } from '../../components/dot-board/dot-board';
@@ -8,6 +8,7 @@ import { Message } from '../../components/message/message';
 import { SpecsList } from '../../components/specs-list/specs-list';
 import { Model } from '../../models/model';
 import { ModelService } from '../../services/model-service';
+import { SelectionService } from '../../services/selection-service';
 
 @Component({
   selector: 'app-model-detail-page',
@@ -17,12 +18,15 @@ import { ModelService } from '../../services/model-service';
 })
 export class ModelDetailPage implements OnInit {
   private readonly modelService = inject(ModelService);
+  private readonly selectionService = inject(SelectionService);
 
   readonly id = input.required<string>();
   protected readonly model = signal<Model | null>(null);
   protected readonly notFound = signal(false);
   protected readonly loadError = signal(false);
-  protected readonly selected = signal(false);
+  protected readonly selected = computed(() =>
+    this.selectionService.selectedIds().includes(this.id()),
+  );
 
   ngOnInit(): void {
     this.load();
@@ -44,6 +48,6 @@ export class ModelDetailPage implements OnInit {
   }
 
   protected toggleCompare(): void {
-    this.selected.update((selected) => !selected);
+    this.selectionService.toggle(this.id());
   }
 }
