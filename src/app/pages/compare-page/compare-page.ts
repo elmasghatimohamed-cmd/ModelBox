@@ -5,6 +5,7 @@ import { LoadError } from '../../components/load-error/load-error';
 import { Message } from '../../components/message/message';
 import { Model } from '../../models/model';
 import { ModelService } from '../../services/model-service';
+import { SelectionService } from '../../services/selection-service';
 
 @Component({
   selector: 'app-compare-page',
@@ -14,13 +15,13 @@ import { ModelService } from '../../services/model-service';
 })
 export class ComparePage implements OnInit {
   private readonly modelService = inject(ModelService);
+  private readonly selectionService = inject(SelectionService);
 
   protected readonly models = signal<Model[]>([]);
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
-  protected readonly selectedIds = signal(['1', '4', '8']);
   protected readonly comparedModels = computed(() =>
-    this.models().filter((model) => this.selectedIds().includes(model.id)),
+    this.models().filter((model) => this.selectionService.selectedIds().includes(model.id)),
   );
 
   ngOnInit(): void {
@@ -44,6 +45,6 @@ export class ComparePage implements OnInit {
   }
 
   protected removeModel(id: string): void {
-    this.selectedIds.update((ids) => ids.filter((selectedId) => selectedId !== id));
+    this.selectionService.toggle(id);
   }
 }
