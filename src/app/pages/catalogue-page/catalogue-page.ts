@@ -22,13 +22,22 @@ export class CataloguePage implements OnInit {
   protected readonly models = signal<Model[]>([]);
   protected readonly providers = signal<Provider[]>([]);
   protected readonly provider = signal('');
+  protected readonly search = signal('');
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
   protected readonly selectedIds = signal(['1', '8']);
   protected readonly activeId = signal('');
-  protected readonly filteredModels = computed(() =>
-    this.models().filter((model) => this.provider() === '' || model.provider === this.provider()),
-  );
+  protected readonly filteredModels = computed(() => {
+    const provider = this.provider();
+    const search = this.search().trim().toLowerCase();
+
+    return this.models().filter(
+      (model) =>
+        (provider === '' || model.provider === provider) &&
+        (model.name.toLowerCase().includes(search) ||
+          model.provider.toLowerCase().includes(search)),
+    );
+  });
   protected readonly activeModel = computed(
     () =>
       this.filteredModels().find((model) => model.id === this.activeId()) ??
@@ -61,6 +70,7 @@ export class CataloguePage implements OnInit {
 
   protected clearFilters(): void {
     this.provider.set('');
+    this.search.set('');
   }
 
   protected toggleCompare(id: string): void {
