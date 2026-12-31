@@ -9,6 +9,7 @@ import { ModelRow } from '../../components/model-row/model-row';
 import { Model } from '../../models/model';
 import { Provider } from '../../models/provider';
 import { ModelService } from '../../services/model-service';
+import { SelectionService } from '../../services/selection-service';
 
 @Component({
   selector: 'app-catalogue-page',
@@ -18,6 +19,7 @@ import { ModelService } from '../../services/model-service';
 })
 export class CataloguePage implements OnInit {
   private readonly modelService = inject(ModelService);
+  private readonly selectionService = inject(SelectionService);
 
   protected readonly models = signal<Model[]>([]);
   protected readonly providers = signal<Provider[]>([]);
@@ -25,7 +27,7 @@ export class CataloguePage implements OnInit {
   protected readonly search = signal('');
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
-  protected readonly selectedIds = signal(['1', '8']);
+  protected readonly selectedIds = this.selectionService.selectedIds;
   protected readonly activeId = signal('');
   protected readonly filteredModels = computed(() => {
     const provider = this.provider();
@@ -74,8 +76,6 @@ export class CataloguePage implements OnInit {
   }
 
   protected toggleCompare(id: string): void {
-    this.selectedIds.update((ids) =>
-      ids.includes(id) ? ids.filter((selectedId) => selectedId !== id) : [...ids, id],
-    );
+    this.selectionService.toggle(id);
   }
 }
