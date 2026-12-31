@@ -27,6 +27,7 @@ export class ModelDetailPage implements OnInit {
   protected readonly selected = computed(() =>
     this.selectionService.selectedIds().includes(this.id()),
   );
+  protected readonly selectionFull = this.selectionService.isFull;
 
   ngOnInit(): void {
     this.load();

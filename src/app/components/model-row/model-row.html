@@ -11,6 +11,7 @@
   <app-compare-button
     [modelName]="model().name"
     [selected]="selected()"
+    [selectionFull]="selectionFull()"
     (compareToggle)="compareToggle.emit(model().id)"
   />
 </div>

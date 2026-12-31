@@ -2,6 +2,7 @@
   type="button"
   class="btn"
   [class.is-selected]="selected()"
+  [disabled]="selectionFull() && !selected()"
   [attr.aria-label]="(selected() ? 'Retirer ' : 'Comparer ') + modelName()"
   (click)="compareToggle.emit()"
 >

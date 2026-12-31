@@ -8,5 +8,6 @@ import { Component, input, output } from '@angular/core';
 export class CompareButton {
   readonly modelName = input.required<string>();
   readonly selected = input(false);
+  readonly selectionFull = input(false);
   readonly compareToggle = output<void>();
 }
