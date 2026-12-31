@@ -1,59 +1,80 @@
-# Modelbox
+# ModelBox
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+ModelBox est un catalogue de modèles d'IA : tu les filtres, tu ouvres leur fiche et tu en compares jusqu'à 3 côte à côte. Les prix sont en dollars US par million de tokens.
 
-## Development server
+Projet réalisé pour apprendre les bases d'Angular.
 
-To start a local development server, run:
+## Lancer le projet
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Il faut [Node.js](https://nodejs.org) 20.19, 22.12 ou 24 (ou plus récent) et npm.
 
 ```bash
-ng generate component component-name
+git clone https://github.com/elmasghatimohamed-cmd/ModelBox.git
+cd ModelBox
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L'application a besoin de deux terminaux ouverts en même temps.
+
+Terminal 1, l'API :
 
 ```bash
-ng generate --help
+npx json-server db.json --port 3000
 ```
 
-## Building
-
-To build the project run:
+Terminal 2, l'application :
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Ouvre ensuite <http://localhost:4200>.
 
-## Running unit tests
+Si la page affiche « Les modèles ne se chargent pas », l'API est arrêtée : relance le terminal 1, puis clique sur « Réessayer ».
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Pages
+
+| Adresse     | Contenu                                               |
+| ----------- | ----------------------------------------------------- |
+| `/`         | Catalogue, avec filtre par fournisseur et recherche   |
+| `/models/3` | Fiche d'un modèle : description, date, contexte, prix |
+| `/compare`  | Comparateur des modèles sélectionnés                  |
+| autre       | Page 404                                              |
+
+La sélection est gardée en mémoire : elle se vide quand on recharge la page.
+
+## API
+
+json-server lit `db.json` et répond à ces adresses :
+
+- `GET /models` : les 9 modèles
+- `GET /models/3` : un seul modèle
+- `GET /providers` : les 5 fournisseurs
+
+## Organisation du code
+
+```text
+src/app/
+  components/   éléments réutilisables (barre de navigation, filtres, ligne d'un modèle…)
+  models/       interfaces TypeScript Model et Provider
+  pages/        une page par route
+  pipes/        mise en forme des valeurs affichées
+  services/     appels HTTP et sélection partagée
+```
+
+## Notions Angular utilisées
+
+- Composants standalone, avec `input()` et `output()`
+- Signals et `computed()`
+- `@if`, `@for` et `@switch`
+- Routes avec paramètre (`/models/:id`)
+- Services injectés avec `inject()`
+- `HttpClient` et Observables
+
+## Build
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Le résultat est dans `dist/`.
