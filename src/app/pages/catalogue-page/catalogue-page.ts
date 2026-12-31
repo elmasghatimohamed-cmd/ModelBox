@@ -28,6 +28,7 @@ export class CataloguePage implements OnInit {
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
   protected readonly selectedIds = this.selectionService.selectedIds;
+  protected readonly selectionFull = this.selectionService.isFull;
   protected readonly activeId = signal('');
   protected readonly filteredModels = computed(() => {
     const provider = this.provider();

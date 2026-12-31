@@ -15,6 +15,7 @@ import { StatusLabelPipe } from '../../pipes/status-label-pipe';
 export class ModelRow {
   readonly model = input.required<Model>();
   readonly selected = input(false);
+  readonly selectionFull = input(false);
   readonly active = input(false);
   readonly compareToggle = output<string>();
 }

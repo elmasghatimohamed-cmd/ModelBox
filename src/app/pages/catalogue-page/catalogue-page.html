@@ -34,6 +34,12 @@
         />
       </div>
 
+      @if (selectionFull()) {
+        <p class="list-note">
+          Tu as choisi 3 modèles, le maximum. Retires-en un pour en ajouter un autre.
+        </p>
+      }
+
       @if (filteredModels().length > 0) {
         <ul>
           @for (model of filteredModels(); track model.id) {
@@ -42,6 +48,7 @@
                 [model]="model"
                 [active]="model.id === activeModel()?.id"
                 [selected]="selectedIds().includes(model.id)"
+                [selectionFull]="selectionFull()"
                 (compareToggle)="toggleCompare($event)"
               />
             </li>
